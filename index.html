@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canım Ablama 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+    background:#0f0f1b;
+    color:white;
+}
+
+/* Arka plan yıldız */
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:1;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:0.2;
+    }
+
+    50%{
+        opacity:1;
+    }
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+.hero-box{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:90px;
+    font-family:'Playfair Display',serif;
+    background:linear-gradient(90deg,#ffb3c6,#ffd6e0,#ffffff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    margin-top:25px;
+    line-height:2;
+    font-size:22px;
+    color:#f2dce4;
+}
+
+.hero button{
+    margin-top:45px;
+    padding:18px 38px;
+    border:none;
+    border-radius:60px;
+    background:linear-gradient(90deg,#ff4f7b,#ff7fa2);
+    color:white;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(255,79,123,0.35);
+}
+
+.hero button:hover{
+    transform:scale(1.08);
+}
+
+/* Bölüm */
+
+.hearts-section{
+    min-height:100vh;
+    padding:120px 20px;
+    position:relative;
+    z-index:2;
+}
+
+.section-title{
+    text-align:center;
+    font-size:65px;
+    font-family:'Playfair Display',serif;
+    margin-bottom:100px;
+    color:#ffd6e0;
+}
+
+/* Kalpler */
+
+.hearts{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:90px;
+}
+
+/* Kalp */
+
+.heart-card{
+    width:240px;
+    height:220px;
+    position:relative;
+    cursor:pointer;
+    transition:0.35s ease;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.heart-card:hover{
+    transform:translateY(-6px) scale(1.03);
+}
+
+
+/* kalp gövde */
+.heart-shape{
+    position:absolute;
+    width:150px;
+    height:150px;
+    background:linear-gradient(145deg,#ff4f7b,#ff7fa2);
+    transform:rotate(-45deg);
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    transition:0.6s ease;
+}
+
+.heart-shape::before,
+.heart-shape::after{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    background:linear-gradient(145deg,#ff4f7b,#ff7fa2);
+    border-radius:50%;
+}
+
+.heart-shape::before{
+    top:-75px;
+    left:0;
+}
+
+
+.heart-shape::after{
+    left:75px;
+    top:0;
+}
+
+
+/* Ön Yazı */
+
+.front-text{
+    position:absolute;
+    z-index:3;
+    font-size:20px;
+    font-weight:600;
+    text-align:center;
+    color:white;
+    opacity:0.9;
+}
+
+/* Mesaj */
+
+.message{
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,0.92);
+    color:#333;
+    border-radius:25px;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+    opacity:0;
+    transform:scale(0.8);
+    transition:0.5s ease;
+    z-index:5;
+    backdrop-filter:blur(10px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+
+.message h3{
+    color:#ff4f7b;
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.message p{
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* OPEN STATE */
+.heart-card.open .message{
+    opacity:1;
+    transform:scale(1);
+}
+
+.heart-card.open .front-text{
+    opacity:0;
+}
+
+.heart-card.open .heart-shape{
+    transform:rotate(-45deg) scale(0.4);
+    opacity:0;
+}
+
+/* Final */
+
+.final{
+    padding:120px 20px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.final-box{
+    max-width:900px;
+    margin:auto;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:35px;
+    padding:70px 40px;
+}
+
+.final h2{
+    font-size:65px;
+    color:#ffd6e0;
+    font-family:'Playfair Display',serif;
+}
+
+.final p{
+    margin-top:25px;
+    line-height:2;
+    font-size:21px;
+    color:#f3e3e9;
+}
+
+/* Uçan kalpler */
+
+.floating-heart{
+    position:fixed;
+    color:#ff7fa2;
+    animation:float linear infinite;
+    z-index:1;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    10%{
+        opacity:0.8;
+    }
+
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Mobil */
+
+@media(max-width:750px){
+
+    .hero h1{
+        font-size:58px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .section-title{
+        font-size:45px;
+    }
+
+    .final h2{
+        font-size:42px;
+    }
+
+    .final p{
+        font-size:18px;
+    }
+
+    .heart-card{
+        transform:scale(0.9);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Yıldızlar -->
+
+<div class="stars" id="stars"></div>
+
+<!-- Hero -->
+
+<section class="hero">
+
+    <div class="hero-box">
+
+        <h1>Canım Ablama 💖</h1>
+
+        <p>
+            Hem harika bir abla,
+            hem de sevgisiyle etrafını güzelleştiren
+            mükemmel bir anne oldun 🌸
+            Anneler günün kutlu olsun 💕
+        </p>
+
+        <button onclick="scrollHearts()">
+            Sana Mesajlarım 💌
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Kalpler -->
+
+<section class="hearts-section" id="hearts">
+
+    <h2 class="section-title">
+        Kalbimdeki Yerini Aç ✨
+    </h2>
+
+    <div class="hearts">
+
+        <!-- Kalp 1 -->
+
+        <div class="heart-card" onclick="toggleHeart(this)">
+
+            <div class="heart-shape"></div>
+
+            <div class="front-text">
+                💖<br>
+                Dokun
+            </div>
+
+            <div class="message">
+
+                <h3>Canım Ablam 🌸</h3>
+
+                <p>
+                    Sen sadece harika bir abla değil,
+                    aynı zamanda sevgi dolu
+                    mükemmel bir annesin 💕
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Kalp 2 -->
+
+        <div class="heart-card" onclick="toggleHeart(this)">
+
+            <div class="heart-shape"></div>
+
+            <div class="front-text">
+                🌷<br>
+                Dokun
+            </div>
+
+            <div class="message">
+
+                <h3>Anneler Günün 💞</h3>
+
+                <p>
+                    Minik bir kalbin sana “anne” demesi
+                    dünyanın en güzel şeyi olmalı ✨
+                    Anneler günün kutlu olsun 💖
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Kalp 3 -->
+
+        <div class="heart-card" onclick="toggleHeart(this)">
+
+            <div class="heart-shape"></div>
+
+            <div class="front-text">
+                ✨<br>
+                Dokun
+            </div>
+
+            <div class="message">
+
+                <h3>İyi Ki Varsın 🌙</h3>
+
+                <p>
+                    Hayatındaki herkes için
+                    çok özel birisin...
+                    Seni çok seviyorum canım ablam 💕
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Final -->
+
+<section class="final">
+
+    <div class="final-box">
+
+        <h2>
+            Dünyanın En Güzel Ablasına 💖
+        </h2>
+
+        <p>
+            Sevginle büyüten,
+            gülüşüyle huzur veren
+            güzel kalpli annelerin anneler günü kutlu olsun 🌸
+        </p>
+
+    </div>
+
+</section>
+
+<script>
+
+/* Yıldızlar */
+
+for(let i=0;i<120;i++){
+
+    const star=document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+
+    star.style.animationDuration=
+        Math.random()*3+2+"s";
+
+    document.getElementById("stars")
+    .appendChild(star);
+}
+
+/* Uçan kalpler */
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("floating-heart");
+
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.bottom="-20px";
+
+    heart.style.fontSize=
+        Math.random()*20+15+"px";
+
+    heart.style.animationDuration=
+        Math.random()*5+5+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,350);
+
+/* Kalp Aç */
+
+function toggleHeart(heart){
+
+    heart.classList.toggle("open");
+}
+
+/* Kaydır */
+
+function scrollHearts(){
+
+    document.getElementById("hearts")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
